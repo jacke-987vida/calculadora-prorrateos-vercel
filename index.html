@@ -268,56 +268,88 @@
       evento.currentTarget.classList.add('activo');
     }
     
+        function mostrarAlerta(numTab, mensaje) {
+      const caja = document.getElementById(`res${numTab}`);
+      document.getElementById(`total${numTab}`).innerText = mensaje;
+      document.getElementById(`det${numTab}`).classList.remove('abierto');
+      caja.classList.add('alerta', 'visible');
+    }
+
+    function mostrarExito(numTab, totalTexto, detalleTexto) {
+      const caja = document.getElementById(`res${numTab}`);
+      caja.classList.remove('alerta');
+      document.getElementById(`total${numTab}`).innerText = totalTexto;
+      document.getElementById(`det${numTab}`).innerText = detalleTexto;
+      document.getElementById(`det${numTab}`).classList.remove('abierto');
+      caja.classList.add('visible');
+    }
+
+    // Tab 1: RECARGO 15 (Del 09 al 15)
     function calcularTab1() {
       const monto = parseFloat(document.getElementById('m1').value) || 0;
-      const dia = parseInt(document.getElementById('d1').value) || 1;
+      const dia = parseInt(document.getElementById('d1').value);
+
+      if (isNaN(dia) || dia < 9 || dia > 15) {
+        mostrarAlerta(1, '⚠️ Fecha fuera de rango. Para Recargo 15 ingresa un día entre el 09 y el 15.');
+        return;
+      }
+
       const dias = (dia === 15) ? 0 : (15 - dia);
       const recargo = Number(((monto / 30) * dias).toFixed(2));
       const total = (dia === 15) ? monto : Number((monto + recargo).toFixed(2));
 
-      document.getElementById('total1').innerText = `TOTAL A COBRAR = ${total.toFixed(2)}$`;
-      document.getElementById('det1').innerText = `Días Extra: ${dias} | Recargo: ${recargo.toFixed(2)}$`;
-      document.getElementById('det1').classList.remove('abierto');
-      document.getElementById('res1').classList.add('visible');
+      mostrarExito(1, `TOTAL A COBRAR = ${total.toFixed(2)}$`, `Días Extra: ${dias} | Recargo: ${recargo.toFixed(2)}$`);
     }
 
+    // Tab 2: DESCUENTO 15 (Del 15 al 21)
     function calcularTab2() {
       const monto = parseFloat(document.getElementById('m2').value) || 0;
-      const dia = parseInt(document.getElementById('d2').value) || 1;
+      const dia = parseInt(document.getElementById('d2').value);
+
+      if (isNaN(dia) || dia < 15 || dia > 21) {
+        mostrarAlerta(2, '⚠️ Fecha fuera de rango. Para Descuento 15 ingresa un día entre el 15 y el 21.');
+        return;
+      }
+
       const dias = dia - 15;
       const descuento = Number(((monto / 30) * dias).toFixed(2));
       const total = Number((monto - descuento).toFixed(2));
 
-      document.getElementById('total2').innerText = `TOTAL A COBRAR = ${total.toFixed(2)}$`;
-      document.getElementById('det2').innerText = `Días a Descontar: ${dias} | Descuento: ${descuento.toFixed(2)}$`;
-      document.getElementById('det2').classList.remove('abierto');
-      document.getElementById('res2').classList.add('visible');
+      mostrarExito(2, `TOTAL A COBRAR = ${total.toFixed(2)}$`, `Días a Descontar: ${dias} | Descuento: ${descuento.toFixed(2)}$`);
     }
 
+    // Tab 3: RECARGO 01 (Del 22 al 30, o día 01)
     function calcularTab3() {
       const monto = parseFloat(document.getElementById('m4').value) || 0;
-      const dia = parseInt(document.getElementById('d4').value) || 1;
+      const dia = parseInt(document.getElementById('d4').value);
+
+      if (isNaN(dia) || ((dia < 22 || dia > 30) && dia !== 1)) {
+        mostrarAlerta(3, '⚠️ Fecha fuera de rango. Para Recargo 01 ingresa un día entre el 22 y el 30 (o el 01).');
+        return;
+      }
+
       const dias = (dia === 1) ? 0 : (30 - dia + 1);
       const recargo = Number(((monto / 30) * dias).toFixed(2));
       const total = Number((monto + recargo).toFixed(2));
 
-      document.getElementById('total3').innerText = `TOTAL A COBRAR = ${total.toFixed(2)}$`;
-      document.getElementById('det3').innerText = `Días Extra: ${dias} | Recargo: ${recargo.toFixed(2)}$`;
-      document.getElementById('det3').classList.remove('abierto');
-      document.getElementById('res3').classList.add('visible');
+      mostrarExito(3, `TOTAL A COBRAR = ${total.toFixed(2)}$`, `Días Extra: ${dias} | Recargo: ${recargo.toFixed(2)}$`);
     }
 
+    // Tab 4: DESCUENTO 01 (Del 01 al 08)
     function calcularTab4() {
       const monto = parseFloat(document.getElementById('m3').value) || 0;
-      const dia = parseInt(document.getElementById('d3').value) || 1;
+      const dia = parseInt(document.getElementById('d3').value);
+
+      if (isNaN(dia) || dia < 1 || dia > 8) {
+        mostrarAlerta(4, '⚠️ Fecha fuera de rango. Para Descuento 01 ingresa un día entre el 01 y el 08.');
+        return;
+      }
+
       const dias = dia - 1;
       const descuento = Number(((monto / 30) * dias).toFixed(2));
       const total = Number((monto - descuento).toFixed(2));
 
-      document.getElementById('total4').innerText = `TOTAL A COBRAR = ${total.toFixed(2)}$`;
-      document.getElementById('det4').innerText = `Días Descontados: ${dias} | Descuento: ${descuento.toFixed(2)}$`;
-      document.getElementById('det4').classList.remove('abierto');
-      document.getElementById('res4').classList.add('visible');
+      mostrarExito(4, `TOTAL A COBRAR = ${total.toFixed(2)}$`, `Días Descontados: ${dias} | Descuento: ${descuento.toFixed(2)}$`);
     }
 
     function alternarDetalle(idDetalle) {
