@@ -5,17 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Calculadora De Prorrateos Vidanet</title>
   <style>
-    :root {
-      --primario: #0f4c81;
-      --primario-oscuro: #093154;
-      --acento: #00a8e8;
-      --fondo: #f0f4f8;
+       :root {
+      --primario: #0095d9;        /* Azul Vidanet */
+      --primario-oscuro: #0077b3; /* Azul profundo para degradado */
+      --naranja: #f37021;         /* Naranja Vidanet */
+      --naranja-oscuro: #d95d14;  /* Naranja al pasar el mouse */
+      --verde: #39b54a;           /* Verde Vidanet */
+      --fondo: #f2f7fa;
       --tarjeta: #ffffff;
       --texto: #1e293b;
       --subtexto: #64748b;
-      --exito-bg: #ecfdf5;
-      --exito-borde: #10b981;
-      --exito-texto: #065f46;
+      --exito-bg: #eefbf1;
+      --exito-borde: #39b54a;
+      --exito-texto: #1b5e20;
       --borde: #cbd5e1;
     }
 
@@ -37,7 +39,7 @@
       width: 100%;
       max-width: 580px;
       border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.1);
+      box-shadow: 0 10px 25px rgba(0, 149, 217, 0.12);
       overflow: hidden;
       border: 1px solid #e2e8f0;
     }
@@ -47,15 +49,16 @@
       color: white;
       padding: 24px 20px;
       text-align: center;
+      border-bottom: 4px solid var(--naranja);
     }
 
     header h1 { font-size: 1.45rem; font-weight: 700; }
-    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+    header p { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
 
     .tabs {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: #e2e8f0;
+      background: #e6f2f8;
       border-bottom: 1px solid var(--borde);
     }
 
@@ -73,7 +76,7 @@
     .tab-btn.activo {
       background: var(--tarjeta);
       color: var(--primario);
-      border-bottom: 3px solid var(--primario);
+      border-bottom: 3px solid var(--naranja);
     }
 
     .tab-contenido { display: none; padding: 26px 24px; }
@@ -81,7 +84,7 @@
 
     h2 {
       font-size: 1.15rem;
-      color: var(--primario);
+      color: var(--primario-oscuro);
       margin-bottom: 20px;
       padding-bottom: 8px;
       border-bottom: 1px solid #f1f5f9;
@@ -99,21 +102,22 @@
       background: #f8fafc;
     }
 
-    input[type="number"]:focus { outline: none; border-color: var(--acento); background: #ffffff; }
+    input[type="number"]:focus { outline: none; border-color: var(--primario); background: #ffffff; }
 
     .btn-calcular {
       width: 100%;
       padding: 14px;
-      background: var(--primario);
+      background: var(--naranja);
       color: white;
       border: none;
       border-radius: 10px;
       font-size: 1rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(243, 112, 33, 0.25);
     }
 
-    .btn-calcular:hover { background: var(--primario-oscuro); }
+    .btn-calcular:hover { background: var(--naranja-oscuro); }
 
     .resultado {
       display: none;
