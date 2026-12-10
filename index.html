@@ -196,9 +196,10 @@
         <input type="number" id="d1" value="10" min="1" max="31">
       </div>
       <button class="btn-calcular" onclick="calcularTab1()">Calcular Recargo</button>
-      <div class="resultado" id="res1">
-        <p class="resultado-texto" id="txt1"></p>
-        <button class="btn-copiar" id="copy1" onclick="copiarResultado('txt1', 'copy1')">📋 Copiar resultado</button>
+            <div class="resultado" id="res1">
+        <p class="total-principal" id="total1"></p>
+        <button class="btn-detalle" onclick="alternarDetalle('det1')">Detalle del cálculo</button>
+        <div class="caja-detalle" id="det1"></div>
       </div>
     </section>
 
