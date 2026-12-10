@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora De Prorrateos Vidanet</title>
+  <style>
+    :root {
+      --primario: #0f4c81;
+      --primario-oscuro: #093154;
+      --acento: #00a8e8;
+      --fondo: #f0f4f8;
+      --tarjeta: #ffffff;
+      --texto: #1e293b;
+      --subtexto: #64748b;
+      --exito-bg: #ecfdf5;
+      --exito-borde: #10b981;
+      --exito-texto: #065f46;
+      --borde: #cbd5e1;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background-color: var(--fondo);
+      color: var(--texto);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 30px 16px;
+    }
+
+    .contenedor {
+      background: var(--tarjeta);
+      width: 100%;
+      max-width: 580px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(15, 76, 129, 0.1);
+      overflow: hidden;
+      border: 1px solid #e2e8f0;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primario) 0%, var(--primario-oscuro) 100%);
+      color: white;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    header h1 { font-size: 1.45rem; font-weight: 700; }
+    header p { font-size: 0.85rem; opacity: 0.85; margin-top: 4px; }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #e2e8f0;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .tab-btn {
+      background: transparent;
+      border: none;
+      padding: 14px 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--subtexto);
+      cursor: pointer;
+      border-bottom: 3px solid transparent;
+    }
+
+    .tab-btn.activo {
+      background: var(--tarjeta);
+      color: var(--primario);
+      border-bottom: 3px solid var(--primario);
+    }
+
+    .tab-contenido { display: none; padding: 26px 24px; }
+    .tab-contenido.activo { display: block; }
+
+    h2 {
+      font-size: 1.15rem;
+      color: var(--primario);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .campo { margin-bottom: 18px; }
+    label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 6px; }
+
+    input[type="number"] {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    input[type="number"]:focus { outline: none; border-color: var(--acento); background: #ffffff; }
+
+    .btn-calcular {
+      width: 100%;
+      padding: 14px;
+      background: var(--primario);
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-calcular:hover { background: var(--primario-oscuro); }
+
+    .resultado {
+      display: none;
+      margin-top: 22px;
+      background: var(--exito-bg);
+      border: 1px solid var(--exito-borde);
+      border-left: 5px solid var(--exito-borde);
+      color: var(--exito-texto);
+      padding: 16px;
+      border-radius: 10px;
+    }
+
+    .resultado.visible { display: block; }
+    .resultado-texto { font-size: 0.98rem; font-weight: 600; line-height: 1.5; margin-bottom: 12px; }
+
+    .btn-copiar {
+      background: #10b981;
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    @media (max-width: 440px) {
+      .tab-btn { font-size: 0.7rem; padding: 12px 3px; }
+      header h1 { font-size: 1.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <main class="contenedor">
+    <header>
+      <h1>Calculadora De Prorrateos Vidanet</h1>
+      <p>Cálculo rápido de recargos y descuentos</p>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn activo" onclick="abrirTab(event, 'tab1')">RECARGO 15</button>
+      <button class="tab-btn" onclick="abrirTab(event, 'tab2')">DESCUENTO 15</button>
+      <button class="tab-btn" onclick="abrirTab(event, 'tab3')">RECARGO 01</button>
+      <button class="tab-btn" onclick="abrirTab(event, 'tab4')">DESCUENTO 01</button>
+    </div>
+
+    <!-- TAB 1 -->
+    <section id="tab1" class="tab-contenido activo">
+      <h2>Prorrateo Recargo (Del 09 al 14)</h2>
+      <div class="campo">
+        <label for="m1">MONTO DEL PLAN ($)</label>
+        <input type="number" id="m1" value="30.00" step="0.01" min="0">
+      </div>
+      <div class="campo">
+        <label for="d1">FECHA DE INSTALACIÓN</label>
+        <input type="number" id="d1" value="10" min="1" max="31">
+      </div>
+      <button class="btn-calcular" onclick="calcularTab1()">Calcular Recargo</button>
+      <div class="resultado" id="res1">
+        <p class="resultado-texto" id="txt1"></p>
+        <button class="btn-copiar" id="copy1" onclick="copiarResultado('txt1', 'copy1')">📋 Copiar resultado</button>
+      </div>
+    </section>
+
+    <!-- TAB 2 -->
+    <section id="tab2" class="tab-contenido">
+      <h2>Prorrateo Descuento (Del 21 al 15)</h2>
+      <div class="campo">
+        <label for="m2">MONTO DEL PLAN ($)</label>
+        <input type="number" id="m2" value="30.00" step="0.01" min="0">
+      </div>
+      <div class="campo">
+        <label for="d2">FECHA DE INSTALACIÓN</label>
+        <input type="number" id="d2" value="16" min="1" max="31">
+      </div>
+      <button class="btn-calcular" onclick="calcularTab2()">Calcular Descuento</button>
+      <div class="resultado" id="res2">
+        <p class="resultado-texto" id="txt2"></p>
+        <button class="btn-copiar" id="copy2" onclick="copiarResultado('txt2', 'copy2')">📋 Copiar resultado</button>
+      </div>
+    </section>
+
+    <!-- TAB 3 -->
+    <section id="tab3" class="tab-contenido">
+      <h2>Prorrateo Recargo (Del 22 al 30)</h2>
+      <div class="campo">
+        <label for="m4">MONTO DEL PLAN ($)</label>
+        <input type="number" id="m4" value="30.00" step="0.01" min="0">
+      </div>
+      <div class="campo">
+        <label for="d4">FECHA DE INSTALACIÓN</label>
+        <input type="number" id="d4" value="23" min="1" max="31">
+      </div>
+      <button class="btn-calcular" onclick="calcularTab3()">Calcular Recargo</button>
+      <div class="resultado" id="res3">
+        <p class="resultado-texto" id="txt3"></p>
+        <button class="btn-copiar" id="copy3" onclick="copiarResultado('txt3', 'copy3')">📋 Copiar resultado</button>
+      </div>
+    </section>
+
+    <!-- TAB 4 -->
+    <section id="tab4" class="tab-contenido">
+      <h2>Prorrateo Descuento (Del 08 al 01)</h2>
+      <div class="campo">
+        <label for="m3">MONTO DEL PLAN ($)</label>
+        <input type="number" id="m3" value="30.00" step="0.01" min="0">
+      </div>
+      <div class="campo">
+        <label for="d3">FECHA DE INSTALACIÓN</label>
+        <input type="number" id="d3" value="5" min="1" max="31">
+      </div>
+      <button class="btn-calcular" onclick="calcularTab4()">Calcular Descuento</button>
+      <div class="resultado" id="res4">
+        <p class="resultado-texto" id="txt4"></p>
+        <button class="btn-copiar" id="copy4" onclick="copiarResultado('txt4', 'copy4')">📋 Copiar resultado</button>
+      </div>
+    </section>
+  </main>
+  <script>
+    function abrirTab(evento, idTab) {
+      document.querySelectorAll('.tab-contenido').forEach(c => c.classList.remove('activo'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('activo'));
+      document.getElementById(idTab).classList.add('activo');
+      evento.currentTarget.classList.add('activo');
+    }
+
+    function calcularTab1() {
+      const monto = parseFloat(document.getElementById('m1').value) || 0;
+      const dia = parseInt(document.getElementById('d1').value) || 1;
+      const dias = (dia === 15) ? 0 : (15 - dia);
+      const recargo = Number(((monto / 30) * dias).toFixed(2));
+      const total = (dia === 15) ? monto : Number((monto + recargo).toFixed(2));
+
+      document.getElementById('txt1').innerText = `Días Extra: ${dias} | Recargo: $${recargo.toFixed(2)} | TOTAL A COBRAR: $${total.toFixed(2)}`;
+      document.getElementById('res1').classList.add('visible');
+    }
+
+    function calcularTab2() {
+      const monto = parseFloat(document.getElementById('m2').value) || 0;
+      const dia = parseInt(document.getElementById('d2').value) || 1;
+      const dias = dia - 15;
+      const descuento = Number(((monto / 30) * dias).toFixed(2));
+      const total = Number((monto - descuento).toFixed(2));
+
+      document.getElementById('txt2').innerText = `Días a Descontar: ${dias} | Descuento: $${descuento.toFixed(2)} | TOTAL A COBRAR: $${total.toFixed(2)}`;
+      document.getElementById('res2').classList.add('visible');
+    }
+
+    function calcularTab3() {
+      const monto = parseFloat(document.getElementById('m4').value) || 0;
+      const dia = parseInt(document.getElementById('d4').value) || 1;
+      const dias = (dia === 1) ? 0 : (30 - dia + 1);
+      const recargo = Number(((monto / 30) * dias).toFixed(2));
+      const total = Number((monto + recargo).toFixed(2));
+
+      document.getElementById('txt3').innerText = `Días Extra: ${dias} | Recargo: $${recargo.toFixed(2)} | TOTAL A COBRAR: $${total.toFixed(2)}`;
+      document.getElementById('res3').classList.add('visible');
+    }
+
+    function calcularTab4() {
+      const monto = parseFloat(document.getElementById('m3').value) || 0;
+      const dia = parseInt(document.getElementById('d3').value) || 1;
+      const dias = dia - 1;
+      const descuento = Number(((monto / 30) * dias).toFixed(2));
+      const total = Number((monto - descuento).toFixed(2));
+
+      document.getElementById('txt4').innerText = `Días Descontados: ${dias} | Descuento: $${descuento.toFixed(2)} | TOTAL A COBRAR: $${total.toFixed(2)}`;
+      document.getElementById('res4').classList.add('visible');
+    }
+
+    function copiarResultado(idTexto, idBoton) {
+      const texto = document.getElementById(idTexto).innerText;
+      navigator.clipboard.writeText(texto).then(() => {
+        const btn = document.getElementById(idBoton);
+        const original = btn.innerText;
+        btn.innerText = '✅ ¡Copiado!';
+        setTimeout(() => { btn.innerText = original; }, 2000);
+      });
+    }
+  </script>
+</body>
+</html>
