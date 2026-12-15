@@ -489,11 +489,22 @@
 
     let cicloActivo = '01';
 
-    function cambiarModo(evento, idVista) {
+        function cambiarModo(evento, idVista) {
       document.querySelectorAll('.seccion-principal').forEach(s => s.classList.remove('activa'));
       document.querySelectorAll('.modo-btn').forEach(b => b.classList.remove('activo'));
       document.getElementById(idVista).classList.add('activa');
       evento.currentTarget.classList.add('activo');
+
+      const barraTabs = document.querySelector('.tabs');
+      const seccionesTabs = document.querySelectorAll('.tab-contenido');
+
+      if (idVista === 'vista-reconexion') {
+        barraTabs.style.display = 'none';
+        seccionesTabs.forEach(t => t.style.display = 'none');
+      } else {
+        barraTabs.style.display = 'grid';
+        seccionesTabs.forEach(t => t.style.display = '');
+      }
     }
 
     function seleccionarCiclo(ciclo) {
