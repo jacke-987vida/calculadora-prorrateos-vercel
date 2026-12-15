@@ -168,6 +168,85 @@
     .caja-detalle.abierto {
       display: block;
     }
+        /* Selector Principal Superior */
+    .modo-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 12px 16px;
+      background: #e6f2f8;
+      border-bottom: 1px solid var(--borde);
+    }
+
+    .modo-btn {
+      padding: 10px;
+      border: 1.5px solid var(--primario);
+      border-radius: 10px;
+      background: white;
+      color: var(--primario);
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .modo-btn.activo {
+      background: var(--primario);
+      color: white;
+      box-shadow: 0 3px 10px rgba(0, 149, 217, 0.25);
+    }
+
+    .seccion-principal { display: none; }
+    .seccion-principal.activa { display: block; }
+
+    /* Sub-selector de ciclo en Reconexión */
+    .ciclo-selector {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .ciclo-btn {
+      padding: 11px;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--subtexto);
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .ciclo-btn.activo {
+      border-color: var(--naranja);
+      background: #fff7ed;
+      color: var(--naranja-oscuro);
+    }
+
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid var(--borde);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--texto);
+      font-weight: 600;
+    }
+
+    select:focus { outline: none; border-color: var(--primario); background: #ffffff; }
+
+    .dato-fijo {
+      background: #f1f5f9;
+      border: 1px dashed var(--borde);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      color: var(--subtexto);
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
   </style>
 </head>
 <body>
@@ -176,7 +255,57 @@
       <h1>Calculadora De Prorrateos Vidanet</h1>
       <p>Cálculo rápido de recargos y descuentos</p>
     </header>
+    <!-- Selector Principal de Herramienta -->
+    <div class="modo-selector">
+      <button class="modo-btn activo" onclick="cambiarModo(event, 'vista-instalaciones')">📋 Instalaciones Nuevas</button>
+      <button class="modo-btn" onclick="cambiarModo(event, 'vista-reconexion')">🔄 Cálculo De Reconexión</button>
+    </div>
 
+    <!-- VISTA 1: TUS 4 PESTAÑAS ACTUALES (Déjalas dentro de este div) -->
+    <div id="vista-instalaciones" class="seccion-principal activa">
+      <!-- AQUÍ VAN TUS 4 TABS DE RECARGO/DESCUENTO QUE YA TIENES -->
+    </div>
+
+    <!-- VISTA 2: CÁLCULO DE RECONEXIÓN -->
+    <div id="vista-reconexion" class="seccion-principal">
+      <div style="padding: 26px 24px;">
+        <h2>Cálculo De Reconexión</h2>
+
+        <!-- Selector de tipo de cliente -->
+        <div class="ciclo-selector">
+          <button type="button" class="ciclo-btn activo" id="btn-ciclo-01" onclick="seleccionarCiclo('01')">Clientes del 01</button>
+          <button type="button" class="ciclo-btn" id="btn-ciclo-15" onclick="seleccionarCiclo('15')">Clientes del 15</button>
+        </div>
+
+        <div class="dato-fijo" id="info-ciclo">
+          📌 Ciclo 01: Corte día 05 (1:00 p.m.) • Incluye 05 días fijos del periodo anterior.
+        </div>
+
+        <div class="campo">
+          <label for="plan-reconexion">MONTO DEL PLAN ($)</label>
+          <select id="plan-reconexion">
+            <option value="28">Plan Contigo — 28.00$</option>
+            <option value="30" selected>Plan 30.00$</option>
+            <option value="33">Plan 33.00$</option>
+            <option value="35">Plan 35.00$</option>
+            <option value="40">Plan 40.00$</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="dia-reconexion">DÍA DE RECONEXIÓN (Hoy)</label>
+          <input type="number" id="dia-reconexion" min="1" max="31">
+        </div>
+
+        <button class="btn-calcular" onclick="calcularReconexion()">Calcular Reconexión</button>
+
+        <div class="resultado" id="res-rec">
+          <p class="total-principal" id="total-rec"></p>
+          <button class="btn-detalle" onclick="alternarDetalle('det-rec')">Detalle del cálculo</button>
+          <div class="caja-detalle" id="det-rec"></div>
+        </div>
+      </div>
+    </div>
     <div class="tabs">
       <button class="tab-btn activo" onclick="abrirTab(event, 'tab1')">RECARGO 15</button>
       <button class="tab-btn" onclick="abrirTab(event, 'tab2')">DESCUENTO 15</button>
@@ -354,6 +483,91 @@
 
     function alternarDetalle(idDetalle) {
       document.getElementById(idDetalle).classList.toggle('abierto');
+    }
+        // Colocar automáticamente el día de hoy en el campo de reconexión
+    document.getElementById('dia-reconexion').value = new Date().getDate();
+
+    let cicloActivo = '01';
+
+    function cambiarModo(evento, idVista) {
+      document.querySelectorAll('.seccion-principal').forEach(s => s.classList.remove('activa'));
+      document.querySelectorAll('.modo-btn').forEach(b => b.classList.remove('activo'));
+      document.getElementById(idVista).classList.add('activa');
+      evento.currentTarget.classList.add('activo');
+    }
+
+    function seleccionarCiclo(ciclo) {
+      cicloActivo = ciclo;
+      document.getElementById('btn-ciclo-01').classList.toggle('activo', ciclo === '01');
+      document.getElementById('btn-ciclo-15').classList.toggle('activo', ciclo === '15');
+
+      const info = document.getElementById('info-ciclo');
+      if (ciclo === '01') {
+        info.innerText = '📌 Ciclo 01: Corte día 05 (1:00 p.m.) • Incluye 05 días fijos del periodo anterior.';
+      } else {
+        info.innerText = '📌 Ciclo 15: Corte día 19 (1:00 p.m.) • Incluye 05 días fijos del periodo anterior.';
+      }
+      document.getElementById('res-rec').classList.remove('visible');
+    }
+
+    function calcularReconexion() {
+      const monto = parseFloat(document.getElementById('plan-reconexion').value) || 0;
+      const diaInput = parseInt(document.getElementById('dia-reconexion').value);
+
+      if (isNaN(diaInput) || diaInput < 1 || diaInput > 31) {
+        alert('Ingresa un día válido entre 1 y 31.');
+        return;
+      }
+
+      // Mes comercial de 30 días (si es 31, se toma como 30)
+      const dia = (diaInput === 31) ? 30 : diaInput;
+      const diasPrevios = 5;
+      let diasNuevos = 0;
+      let diasSuspendidos = 0;
+      let notaExtra = '';
+
+      if (cicloActivo === '01') {
+        if (dia >= 1 && dia <= 5) {
+          // Ventana oficial de pago del 01 al 05
+          diasNuevos = 30;
+          diasSuspendidos = 0;
+          notaExtra = 'Fecha oficial de pago (30 días completos + 5 previos)';
+        } else {
+          // Reconexión del 06 al 30
+          diasNuevos = 30 - dia + 1;
+          diasSuspendidos = dia - 6;
+          notaExtra = `Días suspendidos descontados: ${diasSuspendidos} días`;
+        }
+      } else {
+        // Ciclo 15
+        if (dia >= 15 && dia <= 19) {
+          // Ventana oficial de pago del 15 al 19
+          diasNuevos = 30;
+          diasSuspendidos = 0;
+          notaExtra = 'Fecha oficial de pago (30 días completos + 5 previos)';
+        } else if (dia >= 20 && dia <= 30) {
+          // Reconexión del 20 al 30 (disfruta resto del mes + 14 días del siguiente)
+          diasNuevos = (30 - dia + 1) + 14;
+          diasSuspendidos = dia - 20;
+          notaExtra = `Días suspendidos descontados: ${diasSuspendidos} días`;
+        } else {
+          // Reconexión del 01 al 14 (disfruta hasta el 14)
+          diasNuevos = 14 - dia + 1;
+          diasSuspendidos = 11 + (dia - 1);
+          notaExtra = `Días suspendidos descontados: ${diasSuspendidos} días`;
+        }
+      }
+
+      const diasTotales = diasPrevios + diasNuevos;
+      const montoPrevio = Number(((monto / 30) * diasPrevios).toFixed(2));
+      const montoNuevo = Number(((monto / 30) * diasNuevos).toFixed(2));
+      const totalCobrar = Number((montoPrevio + montoNuevo).toFixed(2));
+
+      document.getElementById('total-rec').innerText = `TOTAL A COBRAR = ${totalCobrar.toFixed(2)}$`;
+      document.getElementById('det-rec').innerText = 
+        `Total Días Activos: ${diasTotales} días (${diasPrevios} previos [${montoPrevio.toFixed(2)}$] + ${diasNuevos} nuevos [${montoNuevo.toFixed(2)}$]) | ${notaExtra}`;
+      document.getElementById('det-rec').classList.remove('abierto');
+      document.getElementById('res-rec').classList.add('visible');
     }
   </script>
 </body>
