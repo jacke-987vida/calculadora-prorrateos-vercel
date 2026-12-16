@@ -535,14 +535,10 @@
       let diasNuevos = 0;
       let diasSuspendidos = 0;
 
-      if (cicloActivo === '01') {
-        if (dia >= 1 && dia <= 5) {
-          diasNuevos = 30;
-          diasSuspendidos = 0;
-        } else {
-          diasNuevos = 30 - dia + 1;
-          diasSuspendidos = dia - 6;
-        }
+        if (cicloActivo === '01') {
+        // Ciclo 01: corre continuo desde el día 01 hasta el 30
+        diasNuevos = 30 - dia + 1;
+        diasSuspendidos = dia - 1;
       } else {
         // Ciclo 15: corre continuo desde el día 15 hasta el 14 del mes siguiente
         if (dia >= 15 && dia <= 30) {
