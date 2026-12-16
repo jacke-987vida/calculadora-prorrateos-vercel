@@ -251,144 +251,143 @@
   </style>
 </head>
 <body>
-  <main class="contenedor">
+  <main class="contenedor" style="display: block; width: 100%; max-width: 580px;">
     <header>
       <h1>Calculadora De Prorrateos Vidanet</h1>
       <p>Cálculo rápido de recargos y descuentos</p>
     </header>
+
     <!-- Selector Principal de Herramienta -->
     <div class="modo-selector">
       <button class="modo-btn activo" onclick="cambiarModo(event, 'vista-instalaciones')">📋 Instalaciones Nuevas</button>
       <button class="modo-btn" onclick="cambiarModo(event, 'vista-reconexion')">🔄 Cálculo De Reconexión</button>
+    </div>
 
-    <!-- VISTA 1: TUS 4 PESTAÑAS ACTUALES (Déjalas dentro de este div) -->
+    <!-- VISTA 1: INSTALACIONES NUEVAS -->
     <div id="vista-instalaciones" class="seccion-principal activa">
-      <!-- AQUÍ VAN TUS 4 TABS DE RECARGO/DESCUENTO QUE YA TIENES -->
-    </div>
+      <div class="tabs">
+        <button class="tab-btn activo" onclick="abrirTab(event, 'tab1')">RECARGO 15</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'tab2')">DESCUENTO 15</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'tab3')">RECARGO 01</button>
+        <button class="tab-btn" onclick="abrirTab(event, 'tab4')">DESCUENTO 01</button>
+      </div>
 
-        <!-- VISTA 2: CÁLCULO DE RECONEXIÓN -->
-    <div id="vista-reconexion" class="seccion-principal" style="width: 100%; max-width: 100%; grid-column: 1 / -1;">
-      <div style="padding: 26px 24px;">
-        <h2>Cálculo De Reconexión</h2>
-    
-        <!-- Selector de tipo de cliente -->
-        <div class="ciclo-selector">
-          <button type="button" class="ciclo-btn activo" id="btn-ciclo-01" onclick="seleccionarCiclo('01')">Clientes del 01</button>
-          <button type="button" class="ciclo-btn" id="btn-ciclo-15" onclick="seleccionarCiclo('15')">Clientes del 15</button>
-        </div>
-
-        <div class="dato-fijo" id="info-ciclo">
-          📌 Ciclo 01: Corte día 05 (1:00 p.m.) • Incluye 05 días fijos del periodo anterior.
-        </div>
-
+      <!-- TAB 1 -->
+      <section id="tab1" class="tab-contenido activo">
+        <h2>Prorrateo Recargo (Del 09 al 14)</h2>
         <div class="campo">
-          <label for="plan-reconexion">MONTO DEL PLAN ($)</label>
-          <select id="plan-reconexion">
-            <option value="28">Plan Contigo — 28.00$</option>
-            <option value="30" selected>Plan 30.00$</option>
-            <option value="33">Plan 33.00$</option>
-            <option value="35">Plan 35.00$</option>
-            <option value="40">Plan 40.00$</option>
-          </select>
+          <label for="m1">MONTO DEL PLAN ($)</label>
+          <input type="number" id="m1" value="30.00" step="0.01" min="0">
         </div>
-
         <div class="campo">
-          <label for="dia-reconexion">DÍA DE RECONEXIÓN (Hoy)</label>
-          <input type="number" id="dia-reconexion" min="1" max="31">
+          <label for="d1">FECHA DE INSTALACIÓN</label>
+          <input type="number" id="d1" value="10" min="1" max="31">
         </div>
-
-        <button class="btn-calcular" onclick="calcularReconexion()">Calcular Reconexión</button>
-
-        <div class="resultado" id="res-rec">
-          <p class="total-principal" id="total-rec"></p>
-          <button class="btn-detalle" onclick="alternarDetalle('det-rec')">Detalle del cálculo</button>
-          <div class="caja-detalle" id="det-rec"></div>
+        <button class="btn-calcular" onclick="calcularTab1()">Calcular Recargo</button>
+        <div class="resultado" id="res1">
+          <p class="total-principal" id="total1"></p>
+          <button class="btn-detalle" onclick="alternarDetalle('det1')">Detalle del cálculo</button>
+          <div class="caja-detalle" id="det1"></div>
         </div>
+      </section>
+
+      <!-- TAB 2 -->
+      <section id="tab2" class="tab-contenido">
+        <h2>Prorrateo Descuento (Del 21 al 15)</h2>
+        <div class="campo">
+          <label for="m2">MONTO DEL PLAN ($)</label>
+          <input type="number" id="m2" value="30.00" step="0.01" min="0">
+        </div>
+        <div class="campo">
+          <label for="d2">FECHA DE INSTALACIÓN</label>
+          <input type="number" id="d2" value="16" min="1" max="31">
+        </div>
+        <button class="btn-calcular" onclick="calcularTab2()">Calcular Descuento</button>
+        <div class="resultado" id="res2">
+          <p class="total-principal" id="total2"></p>
+          <button class="btn-detalle" onclick="alternarDetalle('det2')">Detalle del cálculo</button>
+          <div class="caja-detalle" id="det2"></div>
+        </div>
+      </section>
+
+      <!-- TAB 3 -->
+      <section id="tab3" class="tab-contenido">
+        <h2>Prorrateo Recargo (Del 22 al 30)</h2>
+        <div class="campo">
+          <label for="m4">MONTO DEL PLAN ($)</label>
+          <input type="number" id="m4" value="30.00" step="0.01" min="0">
+        </div>
+        <div class="campo">
+          <label for="d4">FECHA DE INSTALACIÓN</label>
+          <input type="number" id="d4" value="23" min="1" max="31">
+        </div>
+        <button class="btn-calcular" onclick="calcularTab3()">Calcular Recargo</button>
+        <div class="resultado" id="res3">
+          <p class="total-principal" id="total3"></p>
+          <button class="btn-detalle" onclick="alternarDetalle('det3')">Detalle del cálculo</button>
+          <div class="caja-detalle" id="det3"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4 -->
+      <section id="tab4" class="tab-contenido">
+        <h2>Prorrateo Descuento (Del 08 al 01)</h2>
+        <div class="campo">
+          <label for="m3">MONTO DEL PLAN ($)</label>
+          <input type="number" id="m3" value="30.00" step="0.01" min="0">
+        </div>
+        <div class="campo">
+          <label for="d3">FECHA DE INSTALACIÓN</label>
+          <input type="number" id="d3" value="5" min="1" max="31">
+        </div>
+        <button class="btn-calcular" onclick="calcularTab4()">Calcular Descuento</button>
+        <div class="resultado" id="res4">
+          <p class="total-principal" id="total4"></p>
+          <button class="btn-detalle" onclick="alternarDetalle('det4')">Detalle del cálculo</button>
+          <div class="caja-detalle" id="det4"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- VISTA 2: CÁLCULO DE RECONEXIÓN -->
+    <div id="vista-reconexion" class="seccion-principal" style="padding: 26px 24px;">
+      <h2>Cálculo De Reconexión</h2>
+
+      <div class="ciclo-selector">
+        <button type="button" class="ciclo-btn activo" id="btn-ciclo-01" onclick="seleccionarCiclo('01')">Clientes del 01</button>
+        <button type="button" class="ciclo-btn" id="btn-ciclo-15" onclick="seleccionarCiclo('15')">Clientes del 15</button>
+      </div>
+
+      <div class="dato-fijo" id="info-ciclo">
+        📌 Ciclo 01: Corte día 05 (1:00 p.m.) • Incluye 05 días fijos del periodo anterior.
+      </div>
+
+      <div class="campo">
+        <label for="plan-reconexion">MONTO DEL PLAN ($)</label>
+        <select id="plan-reconexion">
+          <option value="28">Plan Contigo — 28.00$</option>
+          <option value="30" selected>Plan 30.00$</option>
+          <option value="33">Plan 33.00$</option>
+          <option value="35">Plan 35.00$</option>
+          <option value="40">Plan 40.00$</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label for="dia-reconexion">DÍA DE RECONEXIÓN (Hoy)</label>
+        <input type="number" id="dia-reconexion" min="1" max="31">
+      </div>
+
+      <button class="btn-calcular" onclick="calcularReconexion()">Calcular Reconexión</button>
+
+      <div class="resultado" id="res-rec">
+        <p class="total-principal" id="total-rec"></p>
+        <button class="btn-detalle" onclick="alternarDetalle('det-rec')">Detalle del cálculo</button>
+        <div class="caja-detalle" id="det-rec"></div>
       </div>
     </div>
-    <div class="tabs">
-      <button class="tab-btn activo" onclick="abrirTab(event, 'tab1')">RECARGO 15</button>
-      <button class="tab-btn" onclick="abrirTab(event, 'tab2')">DESCUENTO 15</button>
-      <button class="tab-btn" onclick="abrirTab(event, 'tab3')">RECARGO 01</button>
-      <button class="tab-btn" onclick="abrirTab(event, 'tab4')">DESCUENTO 01</button>
-    </div>
-
-    <!-- TAB 1 -->
-    <section id="tab1" class="tab-contenido activo">
-      <h2>Prorrateo Recargo (Del 09 al 14)</h2>
-      <div class="campo">
-        <label for="m1">MONTO DEL PLAN ($)</label>
-        <input type="number" id="m1" value="30.00" step="0.01" min="0">
-      </div>
-      <div class="campo">
-        <label for="d1">FECHA DE INSTALACIÓN</label>
-        <input type="number" id="d1" value="10" min="1" max="31">
-      </div>
-      <button class="btn-calcular" onclick="calcularTab1()">Calcular Recargo</button>
-      <div class="resultado" id="res1">
-        <p class="total-principal" id="total1"></p>
-        <button class="btn-detalle" onclick="alternarDetalle('det1')">Detalle del cálculo</button>
-        <div class="caja-detalle" id="det1"></div>
-      </div>
-    </section>
-
-    <!-- TAB 2 -->
-    <section id="tab2" class="tab-contenido">
-      <h2>Prorrateo Descuento (Del 21 al 15)</h2>
-      <div class="campo">
-        <label for="m2">MONTO DEL PLAN ($)</label>
-        <input type="number" id="m2" value="30.00" step="0.01" min="0">
-      </div>
-      <div class="campo">
-        <label for="d2">FECHA DE INSTALACIÓN</label>
-        <input type="number" id="d2" value="16" min="1" max="31">
-      </div>
-      <button class="btn-calcular" onclick="calcularTab2()">Calcular Descuento</button>
-      <div class="resultado" id="res2">
-        <p class="total-principal" id="total2"></p>
-        <button class="btn-detalle" onclick="alternarDetalle('det2')">Detalle del cálculo</button>
-        <div class="caja-detalle" id="det2"></div>
-      </div>
-    </section>
-
-    <!-- TAB 3 -->
-    <section id="tab3" class="tab-contenido">
-      <h2>Prorrateo Recargo (Del 22 al 30)</h2>
-      <div class="campo">
-        <label for="m4">MONTO DEL PLAN ($)</label>
-        <input type="number" id="m4" value="30.00" step="0.01" min="0">
-      </div>
-      <div class="campo">
-        <label for="d4">FECHA DE INSTALACIÓN</label>
-        <input type="number" id="d4" value="23" min="1" max="31">
-      </div>
-      <button class="btn-calcular" onclick="calcularTab3()">Calcular Recargo</button>
-      <div class="resultado" id="res3">
-        <p class="total-principal" id="total3"></p>
-        <button class="btn-detalle" onclick="alternarDetalle('det3')">Detalle del cálculo</button>
-        <div class="caja-detalle" id="det3"></div>
-      </div>
-    </section>
-
-    <!-- TAB 4 -->
-    <section id="tab4" class="tab-contenido">
-      <h2>Prorrateo Descuento (Del 08 al 01)</h2>
-      <div class="campo">
-        <label for="m3">MONTO DEL PLAN ($)</label>
-        <input type="number" id="m3" value="30.00" step="0.01" min="0">
-      </div>
-      <div class="campo">
-        <label for="d3">FECHA DE INSTALACIÓN</label>
-        <input type="number" id="d3" value="5" min="1" max="31">
-      </div>
-      <button class="btn-calcular" onclick="calcularTab4()">Calcular Descuento</button>
-      <div class="resultado" id="res4">
-        <p class="total-principal" id="total4"></p>
-        <button class="btn-detalle" onclick="alternarDetalle('det4')">Detalle del cálculo</button>
-        <div class="caja-detalle" id="det4"></div>
-      </div>
-    </section>
   </main>
+  
   <script>
     function abrirTab(evento, idTab) {
       document.querySelectorAll('.tab-contenido').forEach(c => c.classList.remove('activo'));
