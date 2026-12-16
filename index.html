@@ -195,7 +195,8 @@
       color: white;
       box-shadow: 0 3px 10px rgba(0, 149, 217, 0.25);
     }
-        .seccion-principal { display: none; width: 100%; }
+
+    .seccion-principal { display: none; width: 100%; }
     .seccion-principal.activa { display: block; width: 100%; }
 
     /* Sub-selector de ciclo en Reconexión */
@@ -206,7 +207,7 @@
       margin-bottom: 20px;
       width: 100%;
     }
-
+    
     .ciclo-btn {
       padding: 11px;
       border: 1.5px solid var(--borde);
@@ -521,7 +522,7 @@
       document.getElementById('res-rec').classList.remove('visible');
     }
 
-    function calcularReconexion() {
+      function calcularReconexion() {
       const monto = parseFloat(document.getElementById('plan-reconexion').value) || 0;
       const diaInput = parseInt(document.getElementById('dia-reconexion').value);
 
@@ -535,48 +536,35 @@
       const diasPrevios = 5;
       let diasNuevos = 0;
       let diasSuspendidos = 0;
-      let notaExtra = '';
 
       if (cicloActivo === '01') {
         if (dia >= 1 && dia <= 5) {
-          // Ventana oficial de pago del 01 al 05
           diasNuevos = 30;
           diasSuspendidos = 0;
-          notaExtra = 'Fecha oficial de pago (30 días completos + 5 previos)';
         } else {
-          // Reconexión del 06 al 30
           diasNuevos = 30 - dia + 1;
           diasSuspendidos = dia - 6;
-          notaExtra = `Días suspendidos descontados: ${diasSuspendidos} días`;
         }
       } else {
-        // Ciclo 15
-        if (dia >= 15 && dia <= 19) {
-          // Ventana oficial de pago del 15 al 19
-          diasNuevos = 30;
-          diasSuspendidos = 0;
-          notaExtra = 'Fecha oficial de pago (30 días completos + 5 previos)';
-        } else if (dia >= 20 && dia <= 30) {
-          // Reconexión del 20 al 30 (disfruta resto del mes + 14 días del siguiente)
+        // Ciclo 15: corre continuo desde el día 15 hasta el 14 del mes siguiente
+        if (dia >= 15 && dia <= 30) {
           diasNuevos = (30 - dia + 1) + 14;
-          diasSuspendidos = dia - 20;
-          notaExtra = `Días suspendidos descontados: ${diasSuspendidos} días`;
+          diasSuspendidos = dia - 15;
         } else {
-          // Reconexión del 01 al 14 (disfruta hasta el 14)
           diasNuevos = 14 - dia + 1;
-          diasSuspendidos = 11 + (dia - 1);
-          notaExtra = `Días suspendidos descontados: ${diasSuspendidos} días`;
+          diasSuspendidos = 16 + (dia - 1);
         }
       }
 
       const diasTotales = diasPrevios + diasNuevos;
       const montoPrevio = Number(((monto / 30) * diasPrevios).toFixed(2));
       const montoNuevo = Number(((monto / 30) * diasNuevos).toFixed(2));
+      const montoSuspendido = Number(((monto / 30) * diasSuspendidos).toFixed(2));
       const totalCobrar = Number((montoPrevio + montoNuevo).toFixed(2));
 
       document.getElementById('total-rec').innerText = `TOTAL A COBRAR = ${totalCobrar.toFixed(2)}$`;
       document.getElementById('det-rec').innerText = 
-        `Total Días Activos: ${diasTotales} días (${diasPrevios} previos [${montoPrevio.toFixed(2)}$] + ${diasNuevos} nuevos [${montoNuevo.toFixed(2)}$]) | ${notaExtra}`;
+        `Total Días Activos: ${diasTotales} días (${diasPrevios} previos [${montoPrevio.toFixed(2)}$] + ${diasNuevos} nuevos [${montoNuevo.toFixed(2)}$]) | Suspendidos descontados: ${diasSuspendidos} días (-${montoSuspendido.toFixed(2)}$)`;
       document.getElementById('det-rec').classList.remove('abierto');
       document.getElementById('res-rec').classList.add('visible');
     }
